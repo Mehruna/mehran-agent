@@ -22,10 +22,6 @@ app.post("/webhook", async (req, res) => {
   res.send("OK");
 });
 
-app.get("/", (req, res) => {
-  res.send("Bot is running");
-});
-
 app.listen(3000, () => {
   console.log("Server is running");
 });
