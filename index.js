@@ -1,38 +1,31 @@
-const express = require("express");
-const axios = require("axios");
+import express from "express";
+import axios from "axios";
 
-const TOKEN = process.env.BOT_TOKEN;
-const TELEGRAM_API = `https://api.telegram.org/bot${TOKEN}`;
 const app = express();
-
 app.use(express.json());
 
-// رفتار ایجنت
-function agent(input) {
-    return `
-مهران جان! امروز وقتشه بدرخشی 🔥⚡💥
-ورودی امروزت: "${input}"
-بر اساسش یک هدف تطبیقی ساختم.
-چالش امروزت: ۸ دقیقه پیاده‌روی سریع.
-نشون بده — این چالش رو می‌زنی یا نه؟ 🔥⚡💥
-`;
-}
-
 app.post("/webhook", async (req, res) => {
-    const message = req.body.message;
-    if (!message) return res.sendStatus(200);
+  const message = req.body.message;
 
+  if (message && message.text) {
     const chatId = message.chat.id;
-    const userText = message.text;
 
-    const response = agent(userText);
-
-    await axios.post(`${TELEGRAM_API}/sendMessage`, {
+    await axios.post(
+      `https://api.telegram.org/bot${process.env.BOT_TOKEN}/sendMessage`,
+      {
         chat_id: chatId,
-        text: response
-    });
+        text: "پیامت رسید مهران جان 🌟"
+      }
+    );
+  }
 
-    res.sendStatus(200);
+  res.send("OK");
 });
 
-app.listen(3000, () => console.log("Agent server running"));
+app.get("/", (req, res) => {
+  res.send("Bot is running");
+});
+
+app.listen(3000, () => {
+  console.log("Server is running");
+});
